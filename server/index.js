@@ -22,15 +22,18 @@ io.on('connection', (socket) => {
     console.log("User connected!!");
     console.log('Id', socket.id);
 
-    // disconnect
-    socket.on('disconnect', () => {
-        console.log(`User disconnected: ${socket.id}`)
+    socket.emit('Welcome',`Welcome to the server `)  //-> emit : Send event
+    socket.broadcast.emit('Welcome',`${socket.id} : joined the group`)  //-> broadcast : Send to others
+
+    socket.on('disconnect',()=>{
+        console.log(`User disconnected : ${socket.id}`);
+        
     })
 
 })
 
-// //middelware
-// app.use(cors())
+//middelware
+app.use(cors())
 
 //Test routes
 app.get('/', (req, res) => {
